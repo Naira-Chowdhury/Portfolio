@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMRAN | Portfolio</title>
+<script src="https://smtpjs.com/v3/smtp.js"></script>
+<style>
+  :root{
+    --bg: #08050f;
+    --bg-alt: #0c0817;
+    --card: #14101f;
+    --card-border: rgba(168,109,255,0.18);
+    --purple: #a86dff;
+    --purple-deep: #7b2ff7;
+    --purple-soft: #c9a6ff;
+    --text: #f3f0fa;
+    --muted: #a89fc0;
+    --track: #241c38;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    overflow-x:hidden;
+  }
+  a{text-decoration:none; color:inherit;}
+
+  .wrap{max-width:1400px; margin:0 auto; padding:0 48px;}
+
+  /* NAV */
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:28px 48px;
+    position:relative; z-index:5;
+  }
+  .logo{font-size:22px; font-weight:800; letter-spacing:0.5px;}
+  .logo span{color:var(--purple);}
+  .nav-links{display:flex; gap:44px; font-size:15px; font-weight:500;}
+  .nav-links a{color:var(--text); opacity:0.85; position:relative; padding-bottom:6px; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-links a.active{color:var(--purple); opacity:1;}
+  .nav-links a.active::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:var(--purple); border-radius:2px;
+  }
+  .menu-btn{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .menu-btn span{width:24px; height:2px; background:var(--text);}
+
+  /* HERO / ABOUT SECTION */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 900px 500px at 20% 20%, rgba(123,47,247,0.20), transparent 60%),
+      url('https://i.postimg.cc/Qt6pLj7S/file-00000000355471f4b8568c011e0915d9.png') center 30%/cover no-repeat,
+      var(--bg);
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(8,5,15,0.97) 0%, rgba(8,5,15,0.55) 42%, rgba(8,5,15,0.15) 62%, rgba(8,5,15,0.65) 100%),
+               linear-gradient(180deg, rgba(8,5,15,0.2) 0%, rgba(8,5,15,0.85) 100%);
+    pointer-events:none;
+  }
+  .hero-content{
+    position:relative; z-index:2;
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:40px;
+    padding:70px 48px 60px;
+    align-items:start;
+  }
+  .about-col{padding-top:60px; max-width:520px;}
+  .greeting{
+    display:flex; align-items:center; gap:10px;
+    font-size:19px; font-weight:600; color:var(--text);
+    margin-bottom:14px;
+  }
+  .greeting .wave{
+    display:inline-block; font-size:22px;
+    animation: wave 2.2s infinite;
+    transform-origin: 70% 70%;
+  }
+  .greeting .type-text{
+    background:linear-gradient(90deg, var(--purple-soft), var(--purple));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    font-weight:800;
+  }
+  .greeting .cursor{
+    display:inline-block; width:2px; height:20px; background:var(--purple);
+    margin-left:2px; animation: blink 0.9s steps(1) infinite;
+    vertical-align:middle;
+  }
+  @keyframes wave{
+    0%,60%,100%{transform:rotate(0deg);}
+    10%{transform:rotate(14deg);}
+    20%{transform:rotate(-8deg);}
+    30%{transform:rotate(14deg);}
+    40%{transform:rotate(-4deg);}
+    50%{transform:rotate(10deg);}
+  }
+  @keyframes blink{
+    0%,50%{opacity:1;}
+    51%,100%{opacity:0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .greeting .wave, .greeting .cursor{animation:none;}
+  }
+
+  .eyebrow{
+    color:var(--purple-soft); font-size:14px; font-weight:700; letter-spacing:1px;
+    display:inline-block; position:relative; margin-bottom:18px;
+  }
+  .eyebrow::after{
+    content:''; position:absolute; left:0; bottom:-8px; width:34px; height:2px; background:var(--purple);
+  }
+  .headline{
+    font-size:52px; font-weight:800; line-height:1.12; margin-bottom:22px; letter-spacing:-0.5px;
+  }
+  .headline .accent{color:var(--purple);}
+  .about-text{
+    color:var(--muted); font-size:16px; line-height:1.75; max-width:460px; margin-bottom:34px;
+  }
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:10px;
+    background:linear-gradient(135deg, var(--purple-deep), var(--purple));
+    color:#fff; font-weight:700; font-size:15px;
+    padding:16px 30px; border-radius:12px; border:none; cursor:pointer;
+    box-shadow:0 10px 30px -8px rgba(123,47,247,0.6);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 16px 36px -6px rgba(123,47,247,0.75);}
+
+  /* SKILLS PANEL */
+  .skills-col{padding-top:16px;}
+  .skills-title{
+    color:var(--purple-soft); font-weight:800; font-size:20px; margin-bottom:22px;
+  }
+  .skills-card{
+    background:rgba(20,16,31,0.72);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:26px 26px 8px;
+    backdrop-filter:blur(14px);
+  }
+  .skill-row{display:flex; align-items:center; gap:16px; margin-bottom:22px;}
+  .skill-icon{
+    width:42px; height:42px; border-radius:10px;
+    background:rgba(168,109,255,0.12); border:1px solid var(--card-border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:15px; font-weight:800; color:var(--purple-soft); flex-shrink:0;
+  }
+  .skill-body{flex:1;}
+  .skill-top{display:flex; justify-content:space-between; font-size:14.5px; margin-bottom:8px;}
+  .skill-top .name{font-weight:600;}
+  .skill-top .pct{color:var(--muted); font-weight:600;}
+  .bar-track{height:6px; background:var(--track); border-radius:6px; overflow:hidden;}
+  .bar-fill{height:100%; border-radius:6px; background:linear-gradient(90deg, var(--purple-deep), var(--purple));}
+
+  /* STATS STRIP */
+  .stats-strip{
+    position:relative; z-index:2;
+    max-width:1300px; margin:0 auto 70px;
+    background:rgba(20,16,31,0.72);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:26px 20px;
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    backdrop-filter:blur(14px);
+    margin-left:48px; margin-right:48px;
+  }
+  .stat{display:flex; align-items:center; gap:14px; padding:0 14px; border-right:1px solid rgba(168,109,255,0.14);}
+  .stat:last-child{border-right:none;}
+  .stat-icon{
+    width:44px; height:44px; border-radius:10px;
+    background:rgba(168,109,255,0.12); border:1px solid var(--card-border);
+    display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--purple-soft); flex-shrink:0;
+  }
+  .stat-num{font-size:24px; font-weight:800;}
+  .stat-label{font-size:13px; color:var(--muted);}
+
+  /* CONTACT SECTION */
+  .contact{
+    position:relative;
+    min-height:100vh;
+    background:
+      url('https://i.postimg.cc/pr4zTkqC/file-000000000924720aa9558f8c153beac9.png') center 40%/cover no-repeat,
+      var(--bg);
+    border-top:1px solid rgba(168,109,255,0.15);
+  }
+  .contact::before{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(8,5,15,0.97) 0%, rgba(8,5,15,0.6) 40%, rgba(8,5,15,0.2) 60%, rgba(8,5,15,0.7) 100%),
+               linear-gradient(180deg, rgba(8,5,15,0.15) 0%, rgba(8,5,15,0.9) 100%);
+    pointer-events:none;
+  }
+  .contact-content{
+    position:relative; z-index:2;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:40px;
+    padding:70px 48px 90px;
+    align-items:start;
+  }
+  .contact-info{padding-top:40px; max-width:440px;}
+  .contact-text{color:var(--muted); font-size:16px; line-height:1.75; margin:22px 0 30px;}
+  .contact-item{display:flex; align-items:center; gap:14px; margin-bottom:16px; font-size:15px;}
+  .contact-item .ic{
+    width:38px; height:38px; border-radius:9px;
+    background:rgba(168,109,255,0.12); border:1px solid var(--card-border);
+    display:flex; align-items:center; justify-content:center; color:var(--purple-soft); flex-shrink:0; font-size:15px;
+  }
+  .socials{display:flex; gap:14px; margin-top:26px;}
+  .social{
+    width:44px; height:44px; border-radius:12px;
+    background:rgba(168,109,255,0.10); border:1px solid var(--card-border);
+    display:flex; align-items:center; justify-content:center; color:var(--purple-soft);
+    transition:background .3s ease, transform .3s ease, box-shadow .3s ease, color .3s ease;
+    position:relative; overflow:hidden;
+  }
+  .social svg{width:20px; height:20px; position:relative; z-index:2; transition:transform .3s ease;}
+  .social::before{
+    content:''; position:absolute; inset:0; border-radius:12px;
+    opacity:0; transition:opacity .3s ease;
+  }
+  .social.github::before{background:linear-gradient(135deg,#333,#0d1117);}
+  .social.linkedin::before{background:linear-gradient(135deg,#0A66C2,#004182);}
+  .social.instagram::before{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);}
+  .social:hover{
+    color:#fff; transform:translateY(-5px) scale(1.08);
+    box-shadow:0 12px 24px -6px rgba(123,47,247,0.5);
+    border-color:transparent;
+  }
+  .social:hover::before{opacity:1;}
+  .social:hover svg{transform:scale(1.1) rotate(-6deg);}
+
+  .form-card{
+    background:rgba(20,16,31,0.78);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:30px;
+    backdrop-filter:blur(14px);
+  }
+  .field{
+    display:flex; align-items:center; gap:12px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--card-border);
+    border-radius:12px;
+    padding:15px 16px;
+    margin-bottom:16px;
+  }
+  .field .ic{color:var(--purple-soft); font-size:15px; flex-shrink:0;}
+  .field input, .field textarea{
+    background:none; border:none; outline:none; color:var(--text);
+    font-size:14.5px; width:100%; font-family:inherit;
+  }
+  .field textarea{resize:vertical; min-height:110px; padding-top:2px;}
+  .field input::placeholder, .field textarea::placeholder{color:#7c7392;}
+  .field.textarea{align-items:flex-start;}
+
+  .submit-btn{
+    width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+    background:linear-gradient(135deg, var(--purple-deep), var(--purple));
+    color:#fff; font-weight:700; font-size:15px;
+    padding:16px; border-radius:12px; border:none; cursor:pointer;
+    box-shadow:0 10px 30px -8px rgba(123,47,247,0.6);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .submit-btn:hover{transform:translateY(-3px); box-shadow:0 16px 36px -6px rgba(123,47,247,0.75);}
+
+  footer{
+    position:relative; z-index:2;
+    text-align:center; padding:24px; color:var(--muted); font-size:13.5px;
+    border-top:1px solid rgba(168,109,255,0.12);
+    background:var(--bg);
+  }
+  footer span{color:var(--purple);}
+
+  /* RESPONSIVE */
+  @media (max-width: 980px){
+    .hero-content, .contact-content{grid-template-columns:1fr;}
+    .about-col{padding-top:20px;}
+    .contact-info{padding-top:10px;}
+    .stats-strip{grid-template-columns:repeat(2,1fr); row-gap:20px;}
+    .stat{border-right:none; border-bottom:1px solid rgba(168,109,255,0.14); padding-bottom:16px;}
+    .headline{font-size:38px;}
+    nav{padding:22px 24px;}
+    .wrap, .hero-content, .contact-content{padding-left:24px; padding-right:24px;}
+    .stats-strip{margin-left:24px; margin-right:24px;}
+  }
+  @media (max-width: 640px){
+    .nav-links{display:none;}
+    .menu-btn{display:flex;}
+    .headline{font-size:30px;}
+    .stats-strip{grid-template-columns:1fr;}
+    .stat{border-bottom:1px solid rgba(168,109,255,0.14);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+
+  /* JS-driven states */
+  .nav-links.mobile-open{
+    display:flex; position:absolute; top:78px; right:24px;
+    flex-direction:column; gap:0;
+    background:rgba(15,11,26,0.97);
+    border:1px solid var(--card-border);
+    border-radius:14px; padding:10px 0;
+    min-width:180px;
+    box-shadow:0 20px 40px -10px rgba(0,0,0,0.6);
+    z-index:20;
+  }
+  .nav-links.mobile-open a{padding:12px 22px; width:100%;}
+  .nav-links.mobile-open a::after{display:none;}
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .menu-btn.open span:nth-child(2){opacity:0;}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .menu-btn span{transition:transform .25s ease, opacity .2s ease;}
+
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  .bar-fill{width:0 !important; transition:width 1.2s ease;}
+  .bar-fill.filled{width:var(--target) !important;}
+</style>
+</head>
+<body>
+
+  <!-- ================= HERO / ABOUT ================= -->
+  <section class="hero" id="home">
+    <nav>
+      <div class="logo">IMR<span>AN</span></div>
+      <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="menu-btn" aria-label="menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <div class="hero-content" id="about">
+      <div class="about-col reveal in">
+        <div class="greeting"><span class="wave">👋</span> Hello, I am <span class="type-text" id="typeName"></span><span class="cursor"></span></div>
+        <span class="eyebrow">About Me</span>
+        <h1 class="headline">Passionate Developer<br>&amp; <span class="accent">Problem Solver</span></h1>
+        <p class="about-text">I'm IMRAN, a passionate Full Stack Developer who loves building fast, responsive and scalable web applications. I enjoy turning complex problems into simple, beautiful and user-friendly solutions.</p>
+      </div>
+
+      <div class="skills-col reveal in">
+        <div class="skills-title">My Skills</div>
+        <div class="skills-card">
+
+          <div class="skill-row">
+            <div class="skill-icon">&lt;/&gt;</div>
+            <div class="skill-body">
+              <div class="skill-top"><span class="name">HTML / CSS</span><span class="pct">95%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--target:95%"></div></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-icon">JS</div>
+            <div class="skill-body">
+              <div class="skill-top"><span class="name">JavaScript</span><span class="pct">90%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--target:90%"></div></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-icon">⚛</div>
+            <div class="skill-body">
+              <div class="skill-top"><span class="name">React.js</span><span class="pct">85%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--target:85%"></div></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-icon">⬡</div>
+            <div class="skill-body">
+              <div class="skill-top"><span class="name">Node.js</span><span class="pct">80%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--target:80%"></div></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-icon">🍃</div>
+            <div class="skill-body">
+              <div class="skill-top"><span class="name">MongoDB</span><span class="pct">75%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--target:75%"></div></div>
+            </div>
+          </div>
+
+          <div class="skill-row" style="margin-bottom:8px;">
+            <div class="skill-icon">〜</div>
+            <div class="skill-body">
+              <div class="skill-top"><span class="name">Tailwind CSS</span><span class="pct">90%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="--target:90%"></div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-strip reveal">
+      <div class="stat">
+        <div class="stat-icon">👤</div>
+        <div><div class="stat-num" data-target="2" data-suffix="+">0+</div><div class="stat-label">Years Experience</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">💼</div>
+        <div><div class="stat-num" data-target="20" data-suffix="+">0+</div><div class="stat-label">Projects Completed</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">🙂</div>
+        <div><div class="stat-num" data-target="15" data-suffix="+">0+</div><div class="stat-label">Happy Clients</div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">🏆</div>
+        <div><div class="stat-num" data-target="5" data-suffix="">0</div><div class="stat-label">Awards Won</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <nav>
+      <div class="logo">IMR<span>AN</span></div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="active">Contact</a>
+      </div>
+      <button class="menu-btn" aria-label="menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <div class="contact-content">
+      <div class="contact-info reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h1 class="headline">Let's Work<br><span class="accent">Together</span></h1>
+        <p class="contact-text">Have a project in mind or just want to say hi? I'd love to hear from you. Fill out the form and I'll get back to you as soon as possible.</p>
+
+        <div class="contact-item"><div class="ic">✉</div> imran.dev@example.com</div>
+        <div class="contact-item"><div class="ic">☎</div> +880 1234 567890</div>
+        <div class="contact-item"><div class="ic">📍</div> Bangladesh</div>
+
+        <div class="socials">
+          <a class="social github" href="#" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.09 3.29 9.4 7.86 10.93.57.1.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.66.8.55A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          </a>
+          <a class="social linkedin" href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0Z"/></svg>
+          </a>
+          <a class="social instagram" href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.26-2.91.56-.79.31-1.46.72-2.13 1.38A5.82 5.82 0 0 0 .63 3.14c-.3.76-.5 1.63-.56 2.91C.01 7.33 0 7.74 0 11s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.66.66 1.34 1.07 2.13 1.38.76.3 1.63.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56a5.82 5.82 0 0 0 2.13-1.38 5.82 5.82 0 0 0 1.38-2.13c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91a5.82 5.82 0 0 0-1.38-2.13A5.82 5.82 0 0 0 19.86.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84Zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <form class="form-card reveal" id="contactForm">
+        <div class="field"><span class="ic">👤</span><input type="text" id="fromName" placeholder="Your Name" required></div>
+        <div class="field"><span class="ic">✉</span><input type="email" id="fromEmail" placeholder="Your Email" required></div>
+        <div class="field"><span class="ic">✎</span><input type="text" id="subject" placeholder="Subject"></div>
+        <div class="field textarea"><span class="ic">💬</span><textarea id="messageBody" placeholder="Your Message" required></textarea></div>
+        <button class="submit-btn" type="submit" id="submitBtn">Send Message &nbsp;➤</button>
+        <p id="formStatus" style="margin-top:14px; font-size:13.5px; text-align:center; min-height:18px;"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>© 2024 <span>IMRAN</span>. All rights reserved.</footer>
+
+  <script>
+    // ---- Contact form: real email sending via SMTP.js ----
+    // 1. Go to https://smtpjs.com -> "Get a Free Secure Token" (uses Elastic Email under the hood)
+    // 2. Replace YOUR_SECURE_TOKEN below with the token you receive
+    // 3. Replace RECEIVER_EMAIL with the email address that should get messages
+    const SMTP_SECURE_TOKEN = "YOUR_SECURE_TOKEN";
+    const RECEIVER_EMAIL = "imran.dev@example.com";
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const name = document.getElementById('fromName').value.trim();
+      const email = document.getElementById('fromEmail').value.trim();
+      const subject = document.getElementById('subject').value.trim() || 'New message from portfolio site';
+      const message = document.getElementById('messageBody').value.trim();
+      const statusEl = document.getElementById('formStatus');
+      const btn = document.getElementById('submitBtn');
+
+      if (!name || !email || !message){
+        statusEl.textContent = 'Please fill in all required fields.';
+        statusEl.style.color = '#ff8080';
+        return;
+      }
+
+      if (SMTP_SECURE_TOKEN === "YOUR_SECURE_TOKEN"){
+        statusEl.textContent = 'Email sending is not configured yet (missing Secure Token).';
+        statusEl.style.color = '#ff8080';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+      statusEl.textContent = 'Sending...';
+      statusEl.style.color = 'var(--muted)';
+
+      Email.send({
+        SecureToken: SMTP_SECURE_TOKEN,
+        To: RECEIVER_EMAIL,
+        From: RECEIVER_EMAIL,
+        ReplyTo: email,
+        Subject: subject,
+        Body: `Name: ${name}<br>Email: ${email}<br><br>Message:<br>${message.replace(/\n/g,'<br>')}`
+      }).then(function(response){
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        if (response === 'OK' || String(response).toLowerCase().includes('success')){
+          statusEl.textContent = 'Message sent successfully! I\'ll get back to you soon.';
+          statusEl.style.color = '#8effa1';
+          document.getElementById('contactForm').reset();
+        } else {
+          statusEl.textContent = 'Something went wrong: ' + response;
+          statusEl.style.color = '#ff8080';
+        }
+      }).catch(function(err){
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        statusEl.textContent = 'Failed to send. Please try again later.';
+        statusEl.style.color = '#ff8080';
+      });
+    });
+
+    // ---- Typewriter greeting ----
+    (function(){
+      const el = document.getElementById('typeName');
+      const text = 'Imran';
+      let i = 0;
+      function type(){
+        if (i <= text.length){
+          el.textContent = text.slice(0, i);
+          i++;
+          setTimeout(type, 140);
+        }
+      }
+      type();
+    })();
+
+    // ---- Hamburger menu (mobile) ----
+    document.querySelectorAll('.menu-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const nav = btn.parentElement.querySelector('.nav-links');
+        nav.classList.toggle('mobile-open');
+        btn.classList.toggle('open');
+      });
+    });
+    // close mobile menu after tapping a link
+    document.querySelectorAll('.nav-links a').forEach(link=>{
+      link.addEventListener('click', ()=>{
+        link.closest('.nav-links').classList.remove('mobile-open');
+        link.closest('nav').querySelector('.menu-btn').classList.remove('open');
+      });
+    });
+
+    // ---- Active nav link on scroll ----
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    const setActive = ()=>{
+      let current = sections[0].id;
+      sections.forEach(sec=>{
+        if (window.scrollY + window.innerHeight/2 >= sec.offsetTop) current = sec.id;
+      });
+      navAnchors.forEach(a=>{
+        a.classList.toggle('active', a.getAttribute('href') === '#'+current);
+      });
+    };
+    window.addEventListener('scroll', setActive);
+    setActive();
+
+    // ---- Scroll reveal + skill bar fill + stat count-up ----
+    const revealEls = document.querySelectorAll('.reveal');
+    const barFills = document.querySelectorAll('.bar-fill');
+    const statNums = document.querySelectorAll('.stat-num');
+
+    function animateCount(el){
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now){
+        const progress = Math.min((now - start) / duration, 1);
+        const value = Math.floor(progress * target);
+        el.textContent = value + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+        else el.textContent = target + suffix;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+
+        // fill any skill bars inside this element
+        entry.target.querySelectorAll('.bar-fill').forEach(f=>f.classList.add('filled'));
+
+        // count up any stat numbers inside this element
+        entry.target.querySelectorAll('.stat-num').forEach(n=>{
+          if (!n.dataset.done){ n.dataset.done = '1'; animateCount(n); }
+        });
+
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.25 });
+
+    revealEls.forEach(el=>io.observe(el));
+
+    // also observe the skills card directly (in case it's not wrapped by .reveal that intersects)
+    const skillsCard = document.querySelector('.skills-card');
+    if (skillsCard){
+      const io2 = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if (entry.isIntersecting){
+            entry.target.querySelectorAll('.bar-fill').forEach(f=>f.classList.add('filled'));
+            io2.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      io2.observe(skillsCard);
+    }
+  </script>
+
+</body>
+</html>
